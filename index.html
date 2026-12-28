@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a23">
+<title>Metropolis — City Simulator</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">M</span><div><b>METROPOLIS</b><small>CITY MANAGEMENT</small></div></div>
+    <div class="stats">
+      <div><small>TREASURY</small><b id="money">10,000 CC</b></div>
+      <div><small>POPULATION</small><b id="population">0</b></div>
+      <div><small>HAPPINESS</small><b id="happiness">—</b></div>
+    </div>
+    <button id="pause" class="icon-btn">Ⅱ</button>
+  </header>
+
+  <aside class="left-panel">
+    <div class="panel-title">CITY OVERVIEW <span class="live-dot"></span></div>
+    <div class="metric"><span>Employment</span><b id="employment">0%</b></div>
+    <div class="metric"><span>Electricity</span><b id="power">0%</b></div>
+    <div class="metric"><span>Water</span><b id="water">0%</b></div>
+    <div class="metric"><span>Traffic flow</span><b id="traffic">100%</b></div>
+    <div class="panel-divider"></div>
+    <div class="panel-title">CITY INBOX <span id="mail-count" class="count">0</span></div>
+    <div id="inbox" class="inbox"><p class="empty">Your citizens will write when the city has something to say.</p></div>
+  </aside>
+
+  <div class="right-tools">
+    <button class="tool active" data-tool="select"><span>⌖</span><small>Select</small></button>
+    <button class="tool" data-tool="road"><span>╱</span><small>Road</small></button>
+    <button class="tool" data-tool="residential"><span>⌂</span><small>Residential</small></button>
+    <button class="tool" data-tool="commercial"><span>▤</span><small>Commercial</small></button>
+    <button class="tool" data-tool="industrial"><span>▥</span><small>Industrial</small></button>
+    <button class="tool" data-tool="park"><span>♧</span><small>Park</small></button>
+  </div>
+
+  <div class="bottom-hud">
+    <div class="hint" id="hint">Drag to move · Pinch to zoom · Two fingers to rotate</div>
+    <div class="speed">
+      <button data-speed="0">Ⅱ</button><button class="chosen" data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+    </div>
+    <div class="build-info" id="build-info">Select a tool to begin shaping your city.</div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="loading" class="loading"><div class="loader"></div><b>Preparing your city</b><small>Building the world…</small></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
